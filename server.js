@@ -9,11 +9,17 @@ dotenv.config();
 
 const app = express();
 
+const UPLOADS_DIR = "uploads";
+const CONVERTED_DIR = "converted";
+
+fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+fs.mkdirSync(CONVERTED_DIR, { recursive: true });
+
 app.use(express.static("."));
 app.use(express.json());
 
 const upload = multer({
-    dest: "uploads/",
+    dest: UPLOADS_DIR,
     limits: {
         fileSize: 25 * 1024 * 1024
     }
@@ -24,12 +30,11 @@ const openai = new OpenAI({
 });
 
 async function convertirImagen(rutaOriginal) {
-
-    const nuevaRuta =
-        `converted/${Date.now()}.png`;
+    const nuevaRuta = `${CONVERTED_DIR}/${Date.now()}.png`;
 
     await sharp(rutaOriginal)
         .rotate()
+        .flatten({ background: "#ffffff" })
         .png()
         .toFile(nuevaRuta);
 
