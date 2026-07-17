@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roomly 4.0</title>
+
+  <style>
+    *{
+      box-sizing:border-box;
+    }
+
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:#f5f5f5;
+      color:#222;
+    }
+
+    header{
+      background:#1e1e1e;
+      color:white;
+      padding:30px 20px;
+      text-align:center;
+    }
+
+    header h1{
+      margin:0;
+      color:#d4c528;
+      font-size:48px;
+    }
+
+    .container{
+      width:90%;
+      max-width:1100px;
+      margin:auto;
+      padding:30px 0;
+    }
+
+    .card{
+      background:white;
+      border-radius:16px;
+      padding:24px;
+      margin-bottom:24px;
+      box-shadow:0 3px 14px rgba(0,0,0,.09);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:18px;
+    }
+
+    label{
+      display:block;
+      font-weight:bold;
+      margin-bottom:7px;
+    }
+
+    input,
+    select{
+      width:100%;
+      padding:12px;
+      border:1px solid #ccc;
+      border-radius:9px;
+      margin-bottom:16px;
+    }
+
+    .muebles label{
+      font-weight:normal;
+      margin:8px 0;
+    }
+
+    .muebles input{
+      width:auto;
+      margin-right:8px;
+    }
+
+    button{
+      background:#d4c528;
+      color:#1e1e1e;
+      border:none;
+      border-radius:10px;
+      padding:15px 24px;
+      font-size:17px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    button:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+    }
+
+    .preview{
+      width:100%;
+      max-height:350px;
+      object-fit:cover;
+      border-radius:12px;
+      display:none;
+      margin-bottom:20px;
+    }
+
+    .estado{
+      display:none;
+      background:#fff8d8;
+      border-left:6px solid #d4c528;
+      border-radius:10px;
+      padding:16px;
+    }
+
+    .resultado{
+      display:none;
+    }
+
+    .comparacion{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:20px;
+    }
+
+    .comparacion img{
+      width:100%;
+      border-radius:12px;
+      max-height:420px;
+      object-fit:cover;
+    }
+
+    footer{
+      background:#1e1e1e;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Roomly 4.0</h1>
+  <p>Rediseño de interiores con conversión inteligente de imágenes</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>1. Sube la foto de tu espacio</h2>
+
+    <label>Imagen del ambiente</label>
+    <input
+      type="file"
+      id="imagen"
+      accept="image/*,.heic,.heif,.tif,.tiff,.avif,.bmp,.svg"
+      onchange="mostrarVistaPrevia()"
+    >
+
+    <img id="preview" class="preview" alt="Vista previa">
+  </div>
+
+  <div class="card">
+    <h2>2. Datos del espacio</h2>
+
+    <div class="grid">
+      <div>
+        <label>Largo del cuarto (m)</label>
+        <input type="number" id="largo" step="0.1" placeholder="Ej. 4">
+      </div>
+
+      <div>
+        <label>Ancho del cuarto (m)</label>
+        <input type="number" id="ancho" step="0.1" placeholder="Ej. 3">
+      </div>
+
+      <div>
+        <label>Altura del cuarto (m)</label>
+        <input type="number" id="alto" step="0.1" placeholder="Ej. 2.5">
+      </div>
+    </div>
+
+    <label>Tipo de ambiente</label>
+    <select id="ambiente">
+      <option>Dormitorio</option>
+      <option>Sala</option>
+      <option>Oficina</option>
+      <option>Estudio</option>
+      <option>Comedor</option>
+    </select>
+
+    <label>Estilo deseado</label>
+    <select id="estilo">
+      <option>Moderno</option>
+      <option>Minimalista</option>
+      <option>Japandi</option>
+      <option>Industrial</option>
+      <option>Escandinavo</option>
+      <option>Bohemio</option>
+    </select>
+
+    <label>Presupuesto máximo en soles</label>
+    <input type="number" id="presupuesto" placeholder="Ej. 800">
+  </div>
+
+  <div class="card muebles">
+    <h2>3. Muebles presentes</h2>
+
+    <div class="grid">
+      <div>
+        <label><input type="checkbox" value="Cama">Cama</label>
+        <label><input type="checkbox" value="Escritorio">Escritorio</label>
+        <label><input type="checkbox" value="Silla">Silla</label>
+        <label><input type="checkbox" value="Ropero">Ropero</label>
+      </div>
+
+      <div>
+        <label><input type="checkbox" value="Sofá">Sofá</label>
+        <label><input type="checkbox" value="Mesa de centro">Mesa de centro</label>
+        <label><input type="checkbox" value="Televisor">Televisor</label>
+        <label><input type="checkbox" value="Estantería">Estantería</label>
+      </div>
+
+      <div>
+        <label><input type="checkbox" value="Repisa">Repisa</label>
+        <label><input type="checkbox" value="Lámpara">Lámpara</label>
+        <label><input type="checkbox" value="Mesa auxiliar">Mesa auxiliar</label>
+        <label><input type="checkbox" value="Organizadores">Organizadores</label>
+      </div>
+    </div>
+
+    <br>
+
+    <button id="botonGenerar" onclick="generarDiseno()">
+      Generar diseño con IA
+    </button>
+  </div>
+
+  <div id="estado" class="card estado">
+    <h2>Roomly IA está trabajando...</h2>
+    <p>La imagen se está convirtiendo y enviando a la IA. Esto puede tardar unos segundos.</p>
+  </div>
+
+  <div id="resultado" class="resultado">
+
+    <div class="card">
+      <h2>4. Antes vs después</h2>
+
+      <div class="comparacion">
+        <div>
+          <h3>Antes</h3>
+          <img id="imagenAntes" alt="Imagen original">
+        </div>
+
+        <div>
+          <h3>Después con IA</h3>
+          <img id="imagenDespues" alt="Diseño generado">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  Roomly © 2026
+</footer>
+
+<script>
+  function mostrarVistaPrevia(){
+    const archivo = document.getElementById("imagen").files[0];
+    const preview = document.getElementById("preview");
+
+    if(!archivo){
+      preview.style.display = "none";
+      return;
+    }
+
+    const url = URL.createObjectURL(archivo);
+    preview.src = url;
+    preview.style.display = "block";
+  }
+
+  function obtenerMuebles(){
+    const seleccionados = document.querySelectorAll(
+      '.muebles input[type="checkbox"]:checked'
+    );
+
+    return Array.from(seleccionados).map(item => item.value);
+  }
+
+  async function generarDiseno(){
+    const imagen = document.getElementById("imagen").files[0];
+    const largo = document.getElementById("largo").value;
+    const ancho = document.getElementById("ancho").value;
+    const alto = document.getElementById("alto").value;
+    const ambiente = document.getElementById("ambiente").value;
+    const estilo = document.getElementById("estilo").value;
+    const presupuesto = document.getElementById("presupuesto").value;
+    const muebles = obtenerMuebles();
+
+    if(!imagen){
+      alert("Primero sube una imagen.");
+      return;
+    }
+
+    if(!largo || !ancho || !alto || !presupuesto){
+      alert("Completa las dimensiones y el presupuesto.");
+      return;
+    }
+
+    const datos = new FormData();
+    datos.append("imagen", imagen);
+    datos.append("largo", largo);
+    datos.append("ancho", ancho);
+    datos.append("alto", alto);
+    datos.append("ambiente", ambiente);
+    datos.append("estilo", estilo);
+    datos.append("presupuesto", presupuesto);
+    datos.append("muebles", muebles.join(", "));
+
+    const estado = document.getElementById("estado");
+    const resultado = document.getElementById("resultado");
+    const boton = document.getElementById("botonGenerar");
+
+    estado.style.display = "block";
+    resultado.style.display = "none";
+    boton.disabled = true;
+
+    try{
+      const respuesta = await fetch("/generar-diseno", {
+        method: "POST",
+        body: datos
+      });
+
+      const datosRespuesta = await respuesta.json();
+
+      if(!respuesta.ok){
+        throw new Error(datosRespuesta.error || "No se pudo generar el diseño.");
+      }
+
+      document.getElementById("imagenAntes").src =
+        URL.createObjectURL(imagen);
+
+      document.getElementById("imagenDespues").src =
+        "data:image/png;base64," + datosRespuesta.imagen;
+
+      resultado.style.display = "block";
+      resultado.scrollIntoView({
+        behavior: "smooth"
+      });
+
+    }catch(error){
+      alert("Error: " + error.message);
+
+    }finally{
+      estado.style.display = "none";
+      boton.disabled = false;
+    }
+  }
+</script>
+
+</body>
+</html>
