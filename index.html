@@ -1,363 +1,2146 @@
 <!DOCTYPE html>
+
 <html lang="es">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Roomly 4.0</title>
 
-  <style>
-    *{
-      box-sizing:border-box;
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>ESPIRA</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        #f4f5f7;
+
+    color:
+        #202124;
+}
+
+header {
+
+    background:
+        #171717;
+
+    color:
+        white;
+
+    text-align:
+        center;
+
+    padding:
+        26px 20px;
+}
+
+header h1 {
+
+    margin: 0;
+
+    font-size:
+        32px;
+}
+
+header p {
+
+    margin:
+        8px 0 0;
+
+    color:
+        #d1d5db;
+}
+
+.container {
+
+    width:
+        min(
+            1180px,
+            95%
+        );
+
+    margin:
+        25px auto 60px;
+}
+
+.card {
+
+    background:
+        white;
+
+    border-radius:
+        15px;
+
+    padding:
+        22px;
+
+    margin-bottom:
+        20px;
+
+    box-shadow:
+        0 3px 13px
+        rgba(0,0,0,.07);
+}
+
+h2 {
+
+    margin-top:
+        0;
+
+    font-size:
+        20px;
+}
+
+.grid2 {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:
+        15px;
+}
+
+.grid3 {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:
+        15px;
+}
+
+label {
+
+    display:
+        block;
+
+    font-weight:
+        bold;
+
+    font-size:
+        14px;
+
+    margin-bottom:
+        7px;
+}
+
+input,
+select,
+textarea {
+
+    width:
+        100%;
+
+    padding:
+        12px;
+
+    border:
+        1px solid #d1d5db;
+
+    border-radius:
+        8px;
+
+    background:
+        white;
+}
+
+textarea {
+
+    min-height:
+        90px;
+}
+
+button {
+
+    width:
+        100%;
+
+    padding:
+        15px;
+
+    border:
+        0;
+
+    border-radius:
+        9px;
+
+    background:
+        #d8c718;
+
+    color:
+        #111;
+
+    font-size:
+        15px;
+
+    font-weight:
+        bold;
+
+    cursor:
+        pointer;
+}
+
+button:disabled {
+
+    opacity:
+        .6;
+
+    cursor:
+        not-allowed;
+}
+
+#preview {
+
+    width:
+        100%;
+
+    max-height:
+        430px;
+
+    object-fit:
+        contain;
+
+    background:
+        #f3f4f6;
+
+    border-radius:
+        10px;
+
+    margin-top:
+        15px;
+
+    display:
+        none;
+}
+
+.oculto {
+
+    display:
+        none !important;
+}
+
+
+/* ==============================================
+   LOADING
+============================================== */
+
+.loading {
+
+    text-align:
+        center;
+}
+
+.spinner {
+
+    width:
+        60px;
+
+    height:
+        60px;
+
+    margin:
+        5px auto 20px;
+
+    border:
+        7px solid #e5e7eb;
+
+    border-top-color:
+        #d8c718;
+
+    border-radius:
+        50%;
+
+    animation:
+        girar .8s linear infinite;
+}
+
+@keyframes girar {
+
+    to {
+        transform:
+            rotate(360deg);
+    }
+}
+
+.pasos {
+
+    max-width:
+        650px;
+
+    margin:
+        20px auto;
+
+    text-align:
+        left;
+}
+
+.paso {
+
+    background:
+        #f3f4f6;
+
+    color:
+        #777;
+
+    border-radius:
+        8px;
+
+    padding:
+        12px;
+
+    margin-bottom:
+        7px;
+}
+
+.paso.activo {
+
+    background:
+        #fff8c5;
+
+    color:
+        #222;
+
+    font-weight:
+        bold;
+}
+
+.paso.ok {
+
+    background:
+        #ecfdf5;
+
+    color:
+        #065f46;
+}
+
+
+/* ==============================================
+   DIAGNÓSTICO
+============================================== */
+
+.diagnostico-grid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:
+        14px;
+}
+
+.diagnostico {
+
+    padding:
+        18px;
+
+    border:
+        1px solid #ddd;
+
+    border-radius:
+        11px;
+}
+
+.diagnostico h3 {
+
+    margin-top:
+        0;
+}
+
+.diagnostico ul {
+
+    padding-left:
+        20px;
+}
+
+.diagnostico li {
+
+    margin-bottom:
+        9px;
+
+    line-height:
+        1.45;
+}
+
+
+/* ==============================================
+   ANTES DESPUÉS
+============================================== */
+
+.comparacion {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:
+        20px;
+}
+
+.comparacion img {
+
+    width:
+        100%;
+
+    height:
+        500px;
+
+    object-fit:
+        contain;
+
+    background:
+        #f3f4f6;
+
+    border-radius:
+        12px;
+}
+
+
+/* ==============================================
+   PRESUPUESTO
+============================================== */
+
+.presupuesto {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:
+        12px;
+}
+
+.presupuesto-box {
+
+    background:
+        #f7f7f7;
+
+    border-radius:
+        10px;
+
+    padding:
+        17px;
+
+    text-align:
+        center;
+}
+
+.presupuesto-box span {
+
+    display:
+        block;
+
+    color:
+        #666;
+
+    font-size:
+        12px;
+
+    margin-bottom:
+        6px;
+}
+
+.presupuesto-box strong {
+
+    font-size:
+        20px;
+}
+
+.presupuesto-box.saldo {
+
+    background:
+        #eef8df;
+}
+
+.barra {
+
+    width:
+        100%;
+
+    height:
+        12px;
+
+    background:
+        #e5e7eb;
+
+    border-radius:
+        20px;
+
+    overflow:
+        hidden;
+
+    margin-top:
+        20px;
+}
+
+.barra div {
+
+    height:
+        100%;
+
+    background:
+        #d8c718;
+
+    width:
+        0;
+
+    transition:
+        width .5s;
+}
+
+.estado {
+
+    margin-top:
+        15px;
+
+    padding:
+        13px;
+
+    background:
+        #ecfdf5;
+
+    color:
+        #065f46;
+
+    border-radius:
+        9px;
+
+    font-weight:
+        bold;
+}
+
+
+/* ==============================================
+   PRODUCTOS
+============================================== */
+
+.productos {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fill,
+            minmax(300px,1fr)
+        );
+
+    gap:
+        14px;
+}
+
+.producto {
+
+    border:
+        1px solid #ddd;
+
+    border-radius:
+        11px;
+
+    overflow:
+        hidden;
+
+    background:
+        white;
+}
+
+.producto-imagen {
+
+    height:
+        190px;
+
+    background:
+        #f7f7f7;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+}
+
+.producto-imagen img {
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    object-fit:
+        contain;
+
+    padding:
+        10px;
+}
+
+.sin-imagen {
+
+    color:
+        #999;
+
+    font-size:
+        13px;
+}
+
+.producto-body {
+
+    padding:
+        16px;
+}
+
+.producto-body h3 {
+
+    margin:
+        0 0 12px;
+
+    font-size:
+        16px;
+}
+
+.producto-info {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:
+        8px;
+
+    margin:
+        13px 0;
+}
+
+.dato {
+
+    background:
+        #f7f7f7;
+
+    border-radius:
+        8px;
+
+    padding:
+        10px;
+}
+
+.dato span {
+
+    display:
+        block;
+
+    color:
+        #777;
+
+    font-size:
+        11px;
+
+    margin-bottom:
+        4px;
+}
+
+.dato strong {
+
+    font-size:
+        15px;
+}
+
+.subtotal {
+
+    background:
+        #fff8c5;
+}
+
+.tienda {
+
+    margin:
+        12px 0;
+
+    font-weight:
+        bold;
+}
+
+.producto a {
+
+    display:
+        block;
+
+    text-align:
+        center;
+
+    text-decoration:
+        none;
+
+    padding:
+        11px;
+
+    border-radius:
+        8px;
+
+    background:
+        #111827;
+
+    color:
+        white;
+
+    font-weight:
+        bold;
+}
+
+
+/* ==============================================
+   ERROR
+============================================== */
+
+#error {
+
+    background:
+        #fff1f2;
+
+    color:
+        #9f1239;
+
+    border:
+        1px solid #fecdd3;
+}
+
+
+/* ==============================================
+   RESPONSIVE
+============================================== */
+
+@media(max-width:800px) {
+
+    .grid2,
+    .grid3,
+    .diagnostico-grid,
+    .comparacion,
+    .presupuesto {
+
+        grid-template-columns:
+            1fr;
     }
 
-    body{
-      margin:0;
-      font-family:Arial, sans-serif;
-      background:#f5f5f5;
-      color:#222;
-    }
+    .comparacion img {
 
-    header{
-      background:#1e1e1e;
-      color:white;
-      padding:30px 20px;
-      text-align:center;
+        height:
+            auto;
     }
+}
 
-    header h1{
-      margin:0;
-      color:#d4c528;
-      font-size:48px;
-    }
+</style>
 
-    .container{
-      width:90%;
-      max-width:1100px;
-      margin:auto;
-      padding:30px 0;
-    }
-
-    .card{
-      background:white;
-      border-radius:16px;
-      padding:24px;
-      margin-bottom:24px;
-      box-shadow:0 3px 14px rgba(0,0,0,.09);
-    }
-
-    .grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-      gap:18px;
-    }
-
-    label{
-      display:block;
-      font-weight:bold;
-      margin-bottom:7px;
-    }
-
-    input,
-    select{
-      width:100%;
-      padding:12px;
-      border:1px solid #ccc;
-      border-radius:9px;
-      margin-bottom:16px;
-    }
-
-    .muebles label{
-      font-weight:normal;
-      margin:8px 0;
-    }
-
-    .muebles input{
-      width:auto;
-      margin-right:8px;
-    }
-
-    button{
-      background:#d4c528;
-      color:#1e1e1e;
-      border:none;
-      border-radius:10px;
-      padding:15px 24px;
-      font-size:17px;
-      font-weight:bold;
-      cursor:pointer;
-    }
-
-    button:disabled{
-      opacity:.55;
-      cursor:not-allowed;
-    }
-
-    .preview{
-      width:100%;
-      max-height:350px;
-      object-fit:cover;
-      border-radius:12px;
-      display:none;
-      margin-bottom:20px;
-    }
-
-    .estado{
-      display:none;
-      background:#fff8d8;
-      border-left:6px solid #d4c528;
-      border-radius:10px;
-      padding:16px;
-    }
-
-    .resultado{
-      display:none;
-    }
-
-    .comparacion{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-      gap:20px;
-    }
-
-    .comparacion img{
-      width:100%;
-      border-radius:12px;
-      max-height:420px;
-      object-fit:cover;
-    }
-
-    footer{
-      background:#1e1e1e;
-      color:white;
-      text-align:center;
-      padding:20px;
-    }
-  </style>
 </head>
+
 
 <body>
 
+
 <header>
-  <h1>Roomly 4.0</h1>
-  <p>Rediseño de interiores con conversión inteligente de imágenes</p>
+
+<h1>
+ESPIRA
+</h1>
+
+<p>
+Diseño inteligente dentro de tu presupuesto
+</p>
+
 </header>
 
-<div class="container">
 
-  <div class="card">
-    <h2>1. Sube la foto de tu espacio</h2>
+<main class="container">
 
-    <label>Imagen del ambiente</label>
-    <input
-      type="file"
-      id="imagen"
-      accept="image/*,.heic,.heif,.tif,.tiff,.avif,.bmp,.svg"
-      onchange="mostrarVistaPrevia()"
-    >
 
-    <img id="preview" class="preview" alt="Vista previa">
-  </div>
+<!-- =========================================
+     FORMULARIO
+========================================= -->
 
-  <div class="card">
-    <h2>2. Datos del espacio</h2>
+<section class="card">
 
-    <div class="grid">
-      <div>
-        <label>Largo del cuarto (m)</label>
-        <input type="number" id="largo" step="0.1" placeholder="Ej. 4">
-      </div>
+<h2>
+1. Fotografía del espacio
+</h2>
 
-      <div>
-        <label>Ancho del cuarto (m)</label>
-        <input type="number" id="ancho" step="0.1" placeholder="Ej. 3">
-      </div>
+<form id="formRoomly">
 
-      <div>
-        <label>Altura del cuarto (m)</label>
-        <input type="number" id="alto" step="0.1" placeholder="Ej. 2.5">
-      </div>
-    </div>
 
-    <label>Tipo de ambiente</label>
-    <select id="ambiente">
-      <option>Dormitorio</option>
-      <option>Sala</option>
-      <option>Oficina</option>
-      <option>Estudio</option>
-      <option>Comedor</option>
-    </select>
+<label>
+Fotografía
+</label>
 
-    <label>Estilo deseado</label>
-    <select id="estilo">
-      <option>Moderno</option>
-      <option>Minimalista</option>
-      <option>Japandi</option>
-      <option>Industrial</option>
-      <option>Escandinavo</option>
-      <option>Bohemio</option>
-    </select>
+<input
+    type="file"
+    id="imagen"
+    name="imagen"
+    accept="image/*"
+    required
+>
 
-    <label>Presupuesto máximo en soles</label>
-    <input type="number" id="presupuesto" placeholder="Ej. 800">
-  </div>
+<img
+    id="preview"
+    alt="Fotografía del espacio"
+>
 
-  <div class="card muebles">
-    <h2>3. Muebles presentes</h2>
 
-    <div class="grid">
-      <div>
-        <label><input type="checkbox" value="Cama">Cama</label>
-        <label><input type="checkbox" value="Escritorio">Escritorio</label>
-        <label><input type="checkbox" value="Silla">Silla</label>
-        <label><input type="checkbox" value="Ropero">Ropero</label>
-      </div>
+<br><br>
 
-      <div>
-        <label><input type="checkbox" value="Sofá">Sofá</label>
-        <label><input type="checkbox" value="Mesa de centro">Mesa de centro</label>
-        <label><input type="checkbox" value="Televisor">Televisor</label>
-        <label><input type="checkbox" value="Estantería">Estantería</label>
-      </div>
 
-      <div>
-        <label><input type="checkbox" value="Repisa">Repisa</label>
-        <label><input type="checkbox" value="Lámpara">Lámpara</label>
-        <label><input type="checkbox" value="Mesa auxiliar">Mesa auxiliar</label>
-        <label><input type="checkbox" value="Organizadores">Organizadores</label>
-      </div>
-    </div>
+<h2>
+2. Información del espacio
+</h2>
 
-    <br>
 
-    <button id="botonGenerar" onclick="generarDiseno()">
-      Generar diseño con IA
-    </button>
-  </div>
+<div class="grid3">
 
-  <div id="estado" class="card estado">
-    <h2>Roomly IA está trabajando...</h2>
-    <p>La imagen se está convirtiendo y enviando a la IA. Esto puede tardar unos segundos.</p>
-  </div>
+<div>
 
-  <div id="resultado" class="resultado">
+<label>
+Largo (m)
+</label>
 
-    <div class="card">
-      <h2>4. Antes vs después</h2>
-
-      <div class="comparacion">
-        <div>
-          <h3>Antes</h3>
-          <img id="imagenAntes" alt="Imagen original">
-        </div>
-
-        <div>
-          <h3>Después con IA</h3>
-          <img id="imagenDespues" alt="Diseño generado">
-        </div>
-      </div>
-    </div>
-
-  </div>
+<input
+    type="number"
+    name="largo"
+    min=".1"
+    step=".01"
+    required
+>
 
 </div>
 
-<footer>
-  Roomly © 2026
-</footer>
+
+<div>
+
+<label>
+Ancho (m)
+</label>
+
+<input
+    type="number"
+    name="ancho"
+    min=".1"
+    step=".01"
+    required
+>
+
+</div>
+
+
+<div>
+
+<label>
+Altura (m)
+</label>
+
+<input
+    type="number"
+    name="alto"
+    min=".1"
+    step=".01"
+    required
+>
+
+</div>
+
+</div>
+
+
+<br>
+
+
+<div class="grid2">
+
+<div>
+
+<label>
+Ambiente
+</label>
+
+<select
+    name="ambiente"
+    required
+>
+
+<option value="">
+Seleccionar
+</option>
+
+<option>
+Dormitorio
+</option>
+
+<option>
+Sala
+</option>
+
+<option>
+Comedor
+</option>
+
+<option>
+Oficina
+</option>
+
+<option>
+Estudio
+</option>
+
+<option>
+Cocina
+</option>
+
+<option>
+Otro
+</option>
+
+</select>
+
+</div>
+
+
+<div>
+
+<label>
+Estilo
+</label>
+
+<select
+    name="estilo"
+    required
+>
+
+<option value="">
+Seleccionar
+</option>
+
+<option>
+Minimalista
+</option>
+
+<option>
+Moderno
+</option>
+
+<option>
+Industrial
+</option>
+
+<option>
+Japandi
+</option>
+
+<option>
+Escandinavo
+</option>
+
+<option>
+Boho
+</option>
+
+<option>
+Clásico
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<br>
+
+
+<label>
+Presupuesto máximo (S/)
+</label>
+
+<input
+    type="number"
+    name="presupuesto"
+    min="1"
+    step=".01"
+    required
+>
+
+
+<br><br>
+
+
+<h2>
+3. Muebles que deseas conservar
+</h2>
+
+<p>
+Escribe los muebles separados por comas.
+Roomly los mantendrá y no los contabilizará
+como nuevas compras.
+</p>
+
+<textarea
+    name="muebles"
+    placeholder="Ejemplo: cama, silla, mesa"
+></textarea>
+
+
+<br><br>
+
+
+<button
+    id="boton"
+    type="submit"
+>
+Analizar y generar diseño
+</button>
+
+
+</form>
+
+</section>
+
+
+<!-- =========================================
+     CARGA
+========================================= -->
+
+<section
+    id="loading"
+    class="card loading oculto"
+>
+
+<div class="spinner"></div>
+
+<h2>
+ROOMLY está diseñando tu espacio...
+</h2>
+
+<p id="textoCarga">
+Analizando fotografía
+</p>
+
+
+<div class="pasos">
+
+<div
+    id="paso1"
+    class="paso"
+>
+1. Analizando espacio
+</div>
+
+<div
+    id="paso2"
+    class="paso"
+>
+2. Buscando productos reales
+</div>
+
+<div
+    id="paso3"
+    class="paso"
+>
+3. Ajustando compras al presupuesto
+</div>
+
+<div
+    id="paso4"
+    class="paso"
+>
+4. Generando diseño
+</div>
+
+<div
+    id="paso5"
+    class="paso"
+>
+5. Verificando propuesta final
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================
+     ERROR
+========================================= -->
+
+<section
+    id="error"
+    class="card oculto"
+>
+
+<h2>
+No se pudo completar el proceso
+</h2>
+
+<p id="errorTexto"></p>
+
+</section>
+
+
+<!-- =========================================
+     RESULTADOS
+========================================= -->
+
+<div
+    id="resultados"
+    class="oculto"
+>
+
+
+<!-- ANÁLISIS -->
+
+<section class="card">
+
+<h2>
+4. Análisis del ambiente
+</h2>
+
+<p id="resumen"></p>
+
+<p>
+
+<strong>
+Ambiente detectado:
+</strong>
+
+<span id="ambienteDetectado"></span>
+
+</p>
+
+</section>
+
+
+<!-- DIAGNÓSTICO -->
+
+<section class="card">
+
+<h2>
+5. Diagnóstico del espacio
+</h2>
+
+
+<div class="diagnostico-grid">
+
+
+<div class="diagnostico">
+
+<h3>
+✓ Fortalezas
+</h3>
+
+<ul id="fortalezas"></ul>
+
+</div>
+
+
+<div class="diagnostico">
+
+<h3>
+! Debilidades
+</h3>
+
+<ul id="debilidades"></ul>
+
+</div>
+
+
+<div class="diagnostico">
+
+<h3>
+↑ Oportunidades
+</h3>
+
+<ul id="oportunidades"></ul>
+
+</div>
+
+
+</div>
+
+
+<br>
+
+
+<div class="diagnostico">
+
+<h3>
+Acciones recomendadas
+</h3>
+
+<ul id="recomendaciones"></ul>
+
+</div>
+
+
+</section>
+
+
+<!-- ANTES DESPUÉS -->
+
+<section class="card">
+
+<h2>
+6. Antes vs después
+</h2>
+
+
+<div class="comparacion">
+
+
+<div>
+
+<h3>
+Antes
+</h3>
+
+<img
+    id="antes"
+    alt="Habitación original"
+>
+
+</div>
+
+
+<div>
+
+<h3>
+Diseño Roomly
+</h3>
+
+<img
+    id="despues"
+    alt="Diseño Roomly"
+>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- PRESUPUESTO -->
+
+<section class="card">
+
+<h2>
+7. Presupuesto
+</h2>
+
+
+<div class="presupuesto">
+
+
+<div class="presupuesto-box">
+
+<span>
+Presupuesto disponible
+</span>
+
+<strong id="presupuesto">
+S/ 0.00
+</strong>
+
+</div>
+
+
+<div class="presupuesto-box">
+
+<span>
+Costo del diseño
+</span>
+
+<strong id="costo">
+S/ 0.00
+</strong>
+
+</div>
+
+
+<div class="presupuesto-box">
+
+<span>
+Porcentaje utilizado
+</span>
+
+<strong id="porcentaje">
+0%
+</strong>
+
+</div>
+
+
+<div class="presupuesto-box saldo">
+
+<span>
+Saldo restante
+</span>
+
+<strong id="saldo">
+S/ 0.00
+</strong>
+
+</div>
+
+
+</div>
+
+
+<div class="barra">
+
+<div id="barraPresupuesto"></div>
+
+</div>
+
+
+<div
+    id="estado"
+    class="estado"
+>
+✓ Diseño dentro del presupuesto.
+</div>
+
+
+</section>
+
+
+<!-- COMPRAS -->
+
+<section class="card">
+
+<h2>
+8. Lista completa de compras
+</h2>
+
+<p>
+Productos seleccionados para ejecutar el diseño.
+Los muebles que decidiste conservar no se incluyen
+como nuevas compras.
+</p>
+
+
+<div
+    id="productos"
+    class="productos"
+></div>
+
+
+</section>
+
+
+</div>
+
+
+</main>
+
 
 <script>
-  function mostrarVistaPrevia(){
-    const archivo = document.getElementById("imagen").files[0];
-    const preview = document.getElementById("preview");
 
-    if(!archivo){
-      preview.style.display = "none";
-      return;
-    }
+/* =========================================================
+   ELEMENTOS
+========================================================= */
 
-    const url = URL.createObjectURL(archivo);
-    preview.src = url;
-    preview.style.display = "block";
-  }
-
-  function obtenerMuebles(){
-    const seleccionados = document.querySelectorAll(
-      '.muebles input[type="checkbox"]:checked'
+const form =
+    document.getElementById(
+        "formRoomly"
     );
 
-    return Array.from(seleccionados).map(item => item.value);
-  }
+const inputImagen =
+    document.getElementById(
+        "imagen"
+    );
 
-  async function generarDiseno(){
-    const imagen = document.getElementById("imagen").files[0];
-    const largo = document.getElementById("largo").value;
-    const ancho = document.getElementById("ancho").value;
-    const alto = document.getElementById("alto").value;
-    const ambiente = document.getElementById("ambiente").value;
-    const estilo = document.getElementById("estilo").value;
-    const presupuesto = document.getElementById("presupuesto").value;
-    const muebles = obtenerMuebles();
+const preview =
+    document.getElementById(
+        "preview"
+    );
 
-    if(!imagen){
-      alert("Primero sube una imagen.");
-      return;
+const loading =
+    document.getElementById(
+        "loading"
+    );
+
+const resultados =
+    document.getElementById(
+        "resultados"
+    );
+
+const errorBox =
+    document.getElementById(
+        "error"
+    );
+
+const errorTexto =
+    document.getElementById(
+        "errorTexto"
+    );
+
+const boton =
+    document.getElementById(
+        "boton"
+    );
+
+let imagenOriginalURL = "";
+
+let timer = null;
+
+
+/* =========================================================
+   PREVIEW
+========================================================= */
+
+inputImagen.addEventListener(
+    "change",
+    () => {
+
+        const archivo =
+            inputImagen.files[0];
+
+        if (!archivo) return;
+
+
+        if (imagenOriginalURL) {
+
+            URL.revokeObjectURL(
+                imagenOriginalURL
+            );
+        }
+
+
+        imagenOriginalURL =
+            URL.createObjectURL(
+                archivo
+            );
+
+
+        preview.src =
+            imagenOriginalURL;
+
+        preview.style.display =
+            "block";
+    }
+);
+
+
+/* =========================================================
+   MONEDA
+========================================================= */
+
+function moneda(valor) {
+
+    return new Intl.NumberFormat(
+        "es-PE",
+        {
+            style:
+                "currency",
+
+            currency:
+                "PEN"
+        }
+    )
+        .format(
+            Number(valor) || 0
+        );
+}
+
+
+/* =========================================================
+   LISTAS
+========================================================= */
+
+function llenarLista(
+    id,
+    lista
+) {
+
+    const elemento =
+        document.getElementById(id);
+
+    elemento.innerHTML = "";
+
+
+    if (
+        !Array.isArray(lista) ||
+        lista.length === 0
+    ) {
+
+        elemento.innerHTML =
+            "<li>Sin información.</li>";
+
+        return;
     }
 
-    if(!largo || !ancho || !alto || !presupuesto){
-      alert("Completa las dimensiones y el presupuesto.");
-      return;
+
+    lista.forEach(
+        texto => {
+
+            const li =
+                document.createElement(
+                    "li"
+                );
+
+            li.textContent =
+                texto;
+
+            elemento.appendChild(
+                li
+            );
+        }
+    );
+}
+
+
+/* =========================================================
+   CARGA
+========================================================= */
+
+const pasos = [
+
+    {
+        id:
+            "paso1",
+
+        texto:
+            "Analizando distribución y oportunidades..."
+    },
+
+    {
+        id:
+            "paso2",
+
+        texto:
+            "Buscando productos en tiendas..."
+    },
+
+    {
+        id:
+            "paso3",
+
+        texto:
+            "Ajustando la propuesta a tu presupuesto..."
+    },
+
+    {
+        id:
+            "paso4",
+
+        texto:
+            "Generando tu nuevo espacio..."
+    },
+
+    {
+        id:
+            "paso5",
+
+        texto:
+            "Verificando el resultado final..."
+    }
+];
+
+
+function iniciarCarga() {
+
+    let actual = 0;
+
+
+    pasos.forEach(
+        paso => {
+
+            document
+                .getElementById(
+                    paso.id
+                )
+                .className =
+                    "paso";
+        }
+    );
+
+
+    document
+        .getElementById(
+            pasos[0].id
+        )
+        .classList
+        .add("activo");
+
+
+    document
+        .getElementById(
+            "textoCarga"
+        )
+        .textContent =
+            pasos[0].texto;
+
+
+    timer =
+        setInterval(
+            () => {
+
+                if (
+                    actual <
+                    pasos.length - 1
+                ) {
+
+                    const anterior =
+                        document
+                            .getElementById(
+                                pasos[actual].id
+                            );
+
+                    anterior
+                        .classList
+                        .remove("activo");
+
+                    anterior
+                        .classList
+                        .add("ok");
+
+
+                    actual++;
+
+
+                    const siguiente =
+                        document
+                            .getElementById(
+                                pasos[actual].id
+                            );
+
+                    siguiente
+                        .classList
+                        .add("activo");
+
+
+                    document
+                        .getElementById(
+                            "textoCarga"
+                        )
+                        .textContent =
+                            pasos[actual].texto;
+                }
+
+            },
+            6500
+        );
+}
+
+
+function detenerCarga() {
+
+    if (timer) {
+
+        clearInterval(timer);
+
+        timer = null;
+    }
+}
+
+
+/* =========================================================
+   PRODUCTOS
+========================================================= */
+
+function mostrarProductos(
+    productos
+) {
+
+    const contenedor =
+        document.getElementById(
+            "productos"
+        );
+
+    contenedor.innerHTML = "";
+
+
+    const lista =
+        productos?.lista ||
+        [];
+
+
+    if (
+        lista.length === 0
+    ) {
+
+        contenedor.innerHTML = `
+            <p>
+                Roomly no necesitó agregar nuevas compras
+                dentro del presupuesto seleccionado.
+            </p>
+        `;
+
+        return;
     }
 
-    const datos = new FormData();
-    datos.append("imagen", imagen);
-    datos.append("largo", largo);
-    datos.append("ancho", ancho);
-    datos.append("alto", alto);
-    datos.append("ambiente", ambiente);
-    datos.append("estilo", estilo);
-    datos.append("presupuesto", presupuesto);
-    datos.append("muebles", muebles.join(", "));
 
-    const estado = document.getElementById("estado");
-    const resultado = document.getElementById("resultado");
-    const boton = document.getElementById("botonGenerar");
+    lista.forEach(
+        producto => {
 
-    estado.style.display = "block";
-    resultado.style.display = "none";
-    boton.disabled = true;
+            const card =
+                document.createElement(
+                    "article"
+                );
 
-    try{
-      const respuesta = await fetch("/generar-diseno", {
-        method: "POST",
-        body: datos
-      });
+            card.className =
+                "producto";
 
-      const datosRespuesta = await respuesta.json();
 
-      if(!respuesta.ok){
-        throw new Error(datosRespuesta.error || "No se pudo generar el diseño.");
-      }
+            const cantidad =
+                Number(
+                    producto.cantidad
+                ) || 1;
 
-      document.getElementById("imagenAntes").src =
-        URL.createObjectURL(imagen);
 
-      document.getElementById("imagenDespues").src =
-        "data:image/png;base64," + datosRespuesta.imagen;
+            const precio =
+                Number(
+                    producto.precioUnitario
+                ) || 0;
 
-      resultado.style.display = "block";
-      resultado.scrollIntoView({
-        behavior: "smooth"
-      });
 
-    }catch(error){
-      alert("Error: " + error.message);
+            const subtotal =
+                Number(
+                    producto.subtotal
+                ) || 0;
 
-    }finally{
-      estado.style.display = "none";
-      boton.disabled = false;
+
+            const imagen =
+                producto.imagen
+
+                    ? `
+                        <img
+                            src="${producto.imagen}"
+                            alt=""
+                            onerror="
+                                this.parentElement.innerHTML =
+                                '<span class=sin-imagen>Imagen no disponible</span>'
+                            "
+                        >
+                    `
+
+                    : `
+                        <span class="sin-imagen">
+                            Imagen no disponible
+                        </span>
+                    `;
+
+
+            card.innerHTML = `
+
+                <div class="producto-imagen">
+
+                    ${imagen}
+
+                </div>
+
+
+                <div class="producto-body">
+
+
+                    <h3>
+                        ${producto.nombreNecesidad}
+                    </h3>
+
+
+                    <div class="producto-info">
+
+
+                        <div class="dato">
+
+                            <span>
+                                Precio
+                            </span>
+
+                            <strong>
+                                ${moneda(precio)}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="dato">
+
+                            <span>
+                                Cantidad
+                            </span>
+
+                            <strong>
+                                ${cantidad}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="dato subtotal">
+
+                            <span>
+                                Subtotal
+                            </span>
+
+                            <strong>
+                                ${moneda(subtotal)}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="dato">
+
+                            <span>
+                                Prioridad
+                            </span>
+
+                            <strong>
+                                ${producto.prioridad}
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="tienda">
+
+                        ${producto.tienda}
+
+                    </div>
+
+
+                    <a
+                        href="${producto.enlace}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Ver producto
+                    </a>
+
+
+                </div>
+            `;
+
+
+            contenedor.appendChild(
+                card
+            );
+        }
+    );
+}
+
+
+/* =========================================================
+   RESULTADOS
+========================================================= */
+
+function mostrarResultados(data) {
+
+    const analisis =
+        data.analisis || {};
+
+    const productos =
+        data.productos || {};
+
+
+    document
+        .getElementById(
+            "resumen"
+        )
+        .textContent =
+            analisis.resumen ||
+            "";
+
+
+    document
+        .getElementById(
+            "ambienteDetectado"
+        )
+        .textContent =
+            analisis
+                .tipoAmbienteDetectado ||
+            "";
+
+
+    llenarLista(
+        "fortalezas",
+        analisis.fortalezas
+    );
+
+    llenarLista(
+        "debilidades",
+        analisis.debilidades
+    );
+
+    llenarLista(
+        "oportunidades",
+        analisis.oportunidades
+    );
+
+    llenarLista(
+        "recomendaciones",
+        analisis.recomendaciones
+    );
+
+
+    document
+        .getElementById(
+            "antes"
+        )
+        .src =
+            imagenOriginalURL;
+
+
+    document
+        .getElementById(
+            "despues"
+        )
+        .src =
+            `data:image/png;base64,${data.imagen}`;
+
+
+    document
+        .getElementById(
+            "presupuesto"
+        )
+        .textContent =
+            moneda(
+                productos.presupuesto
+            );
+
+
+    document
+        .getElementById(
+            "costo"
+        )
+        .textContent =
+            moneda(
+                productos.costoTotal
+            );
+
+
+    document
+        .getElementById(
+            "saldo"
+        )
+        .textContent =
+            moneda(
+                productos.restante
+            );
+
+
+    const porcentaje =
+        Math.min(
+            100,
+            Number(
+                productos.porcentajeUsado
+            ) || 0
+        );
+
+
+    document
+        .getElementById(
+            "porcentaje"
+        )
+        .textContent =
+            `${porcentaje.toFixed(1)}%`;
+
+
+    document
+        .getElementById(
+            "barraPresupuesto"
+        )
+        .style
+        .width =
+            `${porcentaje}%`;
+
+
+    document
+        .getElementById(
+            "estado"
+        )
+        .textContent =
+            `✓ Diseño dentro del presupuesto. Quedan ${moneda(productos.restante)} disponibles.`;
+
+
+    mostrarProductos(
+        productos
+    );
+}
+
+
+/* =========================================================
+   SUBMIT
+========================================================= */
+
+form.addEventListener(
+    "submit",
+    async event => {
+
+        event.preventDefault();
+
+
+        errorBox.classList.add(
+            "oculto"
+        );
+
+        resultados.classList.add(
+            "oculto"
+        );
+
+        loading.classList.remove(
+            "oculto"
+        );
+
+
+        boton.disabled =
+            true;
+
+        boton.textContent =
+            "ROOMLY está trabajando...";
+
+
+        iniciarCarga();
+
+
+        try {
+
+            const datos =
+                new FormData(form);
+
+
+            const respuesta =
+                await fetch(
+                    "/generar-diseno",
+                    {
+                        method:
+                            "POST",
+
+                        body:
+                            datos
+                    }
+                );
+
+
+            let data;
+
+
+            try {
+
+                data =
+                    await respuesta.json();
+
+            } catch {
+
+                throw new Error(
+                    "El servidor devolvió una respuesta inválida."
+                );
+            }
+
+
+            if (
+                !respuesta.ok ||
+                data.ok === false
+            ) {
+
+                throw new Error(
+                    data.error ||
+                    "No se pudo completar el proceso."
+                );
+            }
+
+
+            detenerCarga();
+
+
+            loading.classList.add(
+                "oculto"
+            );
+
+
+            mostrarResultados(
+                data
+            );
+
+
+            resultados.classList.remove(
+                "oculto"
+            );
+
+
+            resultados.scrollIntoView({
+
+                behavior:
+                    "smooth",
+
+                block:
+                    "start"
+            });
+
+
+        } catch (error) {
+
+            detenerCarga();
+
+
+            loading.classList.add(
+                "oculto"
+            );
+
+
+            errorTexto.textContent =
+                error.message;
+
+
+            errorBox.classList.remove(
+                "oculto"
+            );
+
+
+        } finally {
+
+            boton.disabled =
+                false;
+
+            boton.textContent =
+                "Analizar y generar diseño";
+        }
     }
-  }
+);
+
 </script>
 
+
 </body>
+
 </html>
